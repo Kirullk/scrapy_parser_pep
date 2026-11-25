@@ -1,7 +1,8 @@
 from collections import defaultdict
 from csv import writer
 from datetime import datetime
-from pathlib import Path
+
+from pep_parse.constants import BASE_DIR, RESULTS_NAME_DIR
 
 
 class PepParsePipeline:
@@ -14,9 +15,8 @@ class PepParsePipeline:
         return item
 
     def close_spider(self, spider):
-        timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
-        results_dir = Path('results')
-        filename = results_dir / (f'status_summary_{timestamp}.csv')
+        date = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+        filename = BASE_DIR / RESULTS_NAME_DIR / f'status_summary_{date}.csv'
         with open(filename, mode='w', encoding='utf-8') as file:
             csv_writer = writer(file)
             csv_writer.writerow(['Статус', 'Количество'])
