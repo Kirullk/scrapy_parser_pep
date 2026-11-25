@@ -21,7 +21,7 @@ class PepParsePipeline:
         filename = BASE_DIR / RESULTS_NAME_DIR / (f'status_summary_{date}.csv')
         rows = [['Статус', 'Количество'],
                 *self.pep.items(),
-                ['Итого', sum(self.pep.values())],]
+                ['Итого', sum(self.pep.values())]]
         with open(filename, mode='w', encoding='utf-8') as file:
             csv_writer = writer(file)
             csv_writer.writerows(rows)
