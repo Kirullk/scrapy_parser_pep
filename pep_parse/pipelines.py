@@ -14,7 +14,6 @@ class PepParsePipeline:
         return item
 
     def close_spider(self, spider):
-        
         timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
         results_dir = Path('results')
         filename = results_dir / (f'status_summary_{timestamp}.csv')
