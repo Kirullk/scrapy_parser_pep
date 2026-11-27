@@ -20,4 +20,3 @@ class PepSpider(scrapy.Spider):
             name=title_name.strip(),
             status=response.css('dt:contains("Status") + dd abbr::text').get()
         )
-
