@@ -62,4 +62,3 @@ def test_pipeline_close_spider(pep_parser_pipline_class):
         f'{pep_parser_pipline_class.__class__.__name__} должен принимать '
         'параметр `spider`'
     )
-
